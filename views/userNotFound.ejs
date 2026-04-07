@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Not Found | Local Rojgar</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --primary: #2563eb;
+            --secondary: #7c3aed;
+            --glass: rgba(255, 255, 255, 0.9);
+        }
+
+        /* 1. Body ko Flexbox banaya taaki footer hamesha bottom par rahe */
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background: radial-gradient(circle at top right, #eff6ff, #f8fafc);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            margin: 0;
+            overflow-x: hidden;
+            color: #1e293b;
+        }
+
+        /* Navbar Styling */
+        .navbar {
+            background: var(--glass);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+            padding: 0.8rem 0;
+            z-index: 10;
+        }
+
+        .navbar-brand {
+            font-weight: 800;
+            background: linear-gradient(to right, #2563eb, #7c3aed);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* 2. Main content area jo bachi hui space occupy karega */
+        .main-wrapper {
+            flex: 1 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 40px 20px;
+            position: relative;
+        }
+
+        .user-not-found-card {
+            background: white;
+            padding: 40px 25px;
+            border-radius: 28px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.05);
+            text-align: center;
+            max-width: 450px;
+            width: 100%;
+            border: 1px solid #f1f5f9;
+            z-index: 1;
+            position: relative;
+        }
+
+        @media (min-width: 768px) {
+            .user-not-found-card { padding: 50px; }
+        }
+
+        .illustration {
+            width: 160px;
+            max-width: 100%;
+            margin-bottom: 25px;
+            animation: search-bounce 2s ease-in-out infinite;
+        }
+
+        @keyframes search-bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        h2 {
+            font-weight: 800;
+            font-size: 1.6rem;
+            margin-bottom: 15px;
+            color: #1e293b;
+        }
+
+        p {
+            color: #64748b;
+            margin-bottom: 30px;
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        /* Buttons logic */
+        .btn-action {
+            padding: 12px 25px;
+            border-radius: 12px;
+            font-weight: 700;
+            text-decoration: none;
+            transition: 0.3s;
+            font-size: 0.9rem;
+        }
+
+        .btn-retry {
+            background: var(--primary);
+            color: white;
+            border: none;
+            box-shadow: 0 8px 20px rgba(37, 99, 235, 0.2);
+        }
+
+        .btn-retry:hover {
+            background: var(--secondary);
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .btn-outline {
+            border: 2px solid #f1f5f9;
+            color: #64748b;
+            background: #f8fafc;
+        }
+
+        .btn-outline:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+            background: white;
+        }
+
+        /* 3. Footer alignment fix */
+        .footer {
+            flex-shrink: 0; /* Yeh footer ko dabne nahi dega */
+            background: #0f172a;
+            color: #94a3b8;
+            padding: 30px 20px;
+            text-align: center;
+            border-top-left-radius: 30px;
+            border-top-right-radius: 30px;
+            width: 100%;
+        }
+
+        .blob {
+            position: absolute;
+            width: 250px;
+            height: 250px;
+            background: rgba(37, 99, 235, 0.08);
+            filter: blur(60px);
+            border-radius: 50%;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        /* ===== Responsive Improvements ===== */
+
+/* Navbar fix for small screens */
+.navbar .container {
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+/* Card responsiveness */
+.user-not-found-card {
+    padding: 30px 20px;
+    border-radius: 20px;
+}
+
+/* Image scaling */
+.illustration {
+    width: 140px;
+}
+
+/* Text scaling */
+h2 {
+    font-size: 1.4rem;
+}
+
+p {
+    font-size: 0.9rem;
+}
+
+/* Buttons full width on mobile */
+.d-grid a {
+    width: 100%;
+    text-align: center;
+}
+
+/* ===== Small Devices (Mobile) ===== */
+@media (max-width: 576px) {
+
+    .main-wrapper {
+        padding: 25px 15px;
+    }
+
+    .user-not-found-card {
+        padding: 25px 15px;
+    }
+
+    .illustration {
+        width: 120px;
+    }
+
+    h2 {
+        font-size: 1.2rem;
+    }
+
+    p {
+        font-size: 0.85rem;
+    }
+
+    .btn-action {
+        font-size: 0.85rem;
+        padding: 10px;
+    }
+
+    /* Blob hide for better performance */
+    .blob {
+        display: none;
+    }
+
+    .navbar-brand {
+        font-size: 1.2rem;
+    }
+}
+
+/* ===== Tablet Devices ===== */
+@media (min-width: 577px) and (max-width: 991px) {
+    .user-not-found-card {
+        max-width: 500px;
+    }
+}
+
+/* ===== Large Screens ===== */
+@media (min-width: 1200px) {
+    .user-not-found-card {
+        max-width: 480px;
+    }
+}
+    </style>
+</head>
+<body>
+
+    <nav class="navbar sticky-top">
+        <div class="container d-flex justify-content-between align-items-center">
+            <a class="navbar-brand fs-4" href="/">🚀 Local Rojgar</a>
+            <!-- <a href="/" class="text-decoration-none text-muted small fw-bold">Home</a> -->
+        </div>
+    </nav>
+
+    <div class="main-wrapper">
+        <div class="blob" style="top: 10%; left: -50px;"></div>
+        <div class="blob" style="bottom: 10%; right: -50px; background: rgba(124, 58, 237, 0.08);"></div>
+
+        <div class="user-not-found-card">
+            <img src="https://illustrations.popsy.co/amber/shaking-hands.svg" alt="Not Found" class="illustration" style="filter: hue-rotate(200deg);">
+            
+            <h2>User Not Found!</h2>
+            <p>Humein is email ya ID se koi account nahi mila. Kya aapne sahi details enter ki hain?</p>
+            
+            <div class="d-grid d-sm-flex justify-content-sm-center gap-2">
+                <a href="/auth/login" class="btn-action btn-retry">Try Again</a>
+                <a href="/auth/register" class="btn-action btn-outline">Create Account</a>
+            </div>
+            
+            <!-- <div class="mt-4">
+                <a href="/" class="text-decoration-none small fw-bold text-muted">← Back to Home</a>
+            </div> -->
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="container">
+            <h6 class="text-white fw-bold mb-2">Local Rojgar</h6>
+            <div class="small" style="font-size: 0.75rem;">© 2026 Local Rojgar | All Rights Reserved.</div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>

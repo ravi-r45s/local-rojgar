@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Worker Registration | Local Rojgar</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;700&display=swap"
+        rel="stylesheet">
+
+    <style>
+        :root {
+            --primary: #2563eb;
+            --primary-hover: #1d4ed8;
+            --bg-light: #f8fafc;
+            --glass: rgba(255, 255, 255, 0.9);
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background: radial-gradient(circle at top right, #eff6ff, #f8fafc);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            margin: 0;
+            color: #1e293b;
+        }
+
+        /* GLASS NAVBAR */
+        .navbar {
+            background: var(--glass);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+            z-index: 1000;
+            padding: 0.8rem 0;
+        }
+
+        .navbar-brand {
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            background: linear-gradient(to right, #2563eb, #7c3aed);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* MAIN CONTENT AREA */
+        .main-content {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px; /* Reduced for mobile */
+        }
+
+        .form-container {
+            width: 100%;
+            max-width: 500px;
+        }
+
+        .worker-card {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            border-radius: 24px; /* Slightly smaller for mobile */
+            padding: 30px 20px; /* Responsive padding */
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+        }
+
+        @media (min-width: 768px) {
+            .worker-card {
+                padding: 40px;
+                border-radius: 28px;
+            }
+            .main-content { padding: 40px 20px; }
+        }
+
+        h2 {
+            font-weight: 700;
+            font-size: 1.4rem;
+            color: #1e293b;
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .form-label {
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: #475569;
+            margin-bottom: 6px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .form-control,
+        .form-select {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 10px 14px;
+            font-size: 0.95rem;
+            transition: all 0.2s ease;
+            margin-bottom: 18px;
+        }
+
+        .form-control:focus,
+        .form-select:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.1);
+            outline: none;
+        }
+
+        /* LOCATION BUTTON */
+        .btn-location {
+            width: 100%;
+            background: #ffffff;
+            color: var(--primary);
+            font-weight: 600;
+            border: 2px dashed var(--primary);
+            padding: 12px;
+            border-radius: 12px;
+            margin-bottom: 10px;
+            transition: 0.3s;
+            font-size: 0.9rem;
+        }
+
+        .btn-location:hover {
+            background: #eff6ff;
+        }
+
+        .location-badge {
+            display: none;
+            font-size: 0.85rem;
+            color: #10b981;
+            font-weight: 700;
+            margin-bottom: 20px;
+            text-align: center;
+            padding: 10px;
+            background: #ecfdf5;
+            border-radius: 10px;
+        }
+
+        /* SUBMIT BUTTON */
+        .btn-submit {
+            width: 100%;
+            background: var(--primary);
+            color: white;
+            font-weight: 700;
+            padding: 14px;
+            border-radius: 12px;
+            border: none;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.2);
+            font-size: 1rem;
+        }
+
+        /* FOOTER */
+        .footer {
+            background: #0f172a;
+            color: #94a3b8;
+            padding: 30px 20px;
+            text-align: center;
+            border-top-left-radius: 30px;
+            border-top-right-radius: 30px;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav class="navbar sticky-top">
+        <div class="container d-flex justify-content-between align-items-center">
+            <a class="navbar-brand fs-5 fs-md-4" href="/workers/add">🚀 Local Rojgar</a>
+            <div class="ms-auto d-flex gap-3 align-items-center">
+                <!-- <a href="/about" class="text-decoration-none text-muted small fw-bold">About</a>
+                <div class="text-muted fw-medium d-none d-sm-block small">| Worker Portal</div> -->
+            </div>
+        </div>
+    </nav>
+
+    <div class="main-content">
+        <div class="form-container">
+            <div class="worker-card">
+                <h2>Join as a Provider</h2>
+
+                <form action="/workers/add" method="POST" enctype="multipart/form-data">
+                    <div class="text-start">
+                        <label class="form-label">Full Name</label>
+                        <input class="form-control" type="text" name="name" placeholder="E.g. Rajesh Kumar" required>
+                    </div>
+
+                    <div class="row g-2">
+                        <div class="col-md-6">
+                            <label class="form-label">Primary Skill</label>
+                            <select class="form-select" name="skill">
+                                <option>Plumber</option>
+                                <option>Electrician</option>
+                                <option>Mason</option>
+                                <option>Helper</option>
+                            </select>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Phone Number</label>
+                            <input class="form-control" type="tel" name="phone" placeholder="+91 0000000000" required>
+                        </div>
+                    </div>
+
+                    <div class="text-start">
+                        <label class="form-label">Profile Image</label>
+                        <input class="form-control" type="file" name="image" accept="image/*" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Work Area</label>
+                        <button type="button" onclick="getLocation()" class="btn-location" id="locBtn">
+                            📍 Tap to Set My Work Location
+                        </button>
+                        <div id="locationStatus" class="location-badge">
+                            ✓ Work Location Set!
+                        </div>
+                    </div>
+
+                    <input type="hidden" name="lat" id="lat">
+                    <input type="hidden" name="lng" id="lng">
+
+                    <button type="submit" class="btn-submit">Register Now</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="container">
+            <h6 class="text-white fw-bold mb-2">Local Rojgar</h6>
+            <div class="small" style="font-size: 0.75rem;">© 2026 Local Rojgar | Empowering local professionals.</div>
+        </div>
+    </footer>
+
+    <script>
+        function getLocation() {
+            const status = document.getElementById("locationStatus");
+            const btn = document.getElementById("locBtn");
+
+            btn.innerText = "Accessing GPS...";
+            btn.disabled = true;
+
+            navigator.geolocation.getCurrentPosition((pos) => {
+                document.getElementById("lat").value = pos.coords.latitude;
+                document.getElementById("lng").value = pos.coords.longitude;
+
+                btn.style.display = "none";
+                status.style.display = "block";
+            }, (err) => {
+                btn.innerText = "📍 Try Again";
+                btn.disabled = false;
+                alert("Location access is required so customers can find you in their area.");
+            });
+        }
+    </script>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+
+</html>

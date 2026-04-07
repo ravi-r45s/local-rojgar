@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us | Local Rojgar</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --primary: #2563eb;
+            --secondary: #7c3aed;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --glass: rgba(255, 255, 255, 0.9);
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background: radial-gradient(circle at top right, #eff6ff, #f8fafc);
+            color: var(--text-main);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Navbar Refined */
+        .navbar {
+            background: var(--glass);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+            padding: 0.8rem 0;
+        }
+
+        .navbar-brand {
+            font-weight: 800;
+            background: linear-gradient(to right, #2563eb, #7c3aed);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Hero Section Responsive */
+        .about-hero {
+            padding: 60px 0 40px;
+            text-align: center;
+        }
+
+        .about-hero h1 {
+            font-weight: 800;
+            font-size: calc(1.8rem + 1.5vw); /* Responsive Font */
+            letter-spacing: -1px;
+            margin-bottom: 15px;
+            line-height: 1.2;
+        }
+
+        .highlight { color: var(--primary); }
+
+        /* Mission Card Responsive */
+        .mission-card {
+            background: white;
+            border-radius: 24px;
+            padding: 2rem;
+            border: 1px solid rgba(0,0,0,0.05);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.03);
+            margin-bottom: 50px;
+        }
+
+        /* Stats Grid */
+        .stat-box {
+            text-align: center;
+            padding: 20px 10px;
+            border-radius: 20px;
+            background: #f8fafc;
+            border: 1px solid #edf2f7;
+            transition: 0.3s ease;
+            height: 100%;
+        }
+
+        .stat-box:hover {
+            transform: translateY(-5px);
+            background: white;
+            box-shadow: 0 10px 20px rgba(37, 99, 235, 0.08);
+            border-color: var(--primary);
+        }
+
+        .stat-icon { font-size: 2rem; margin-bottom: 10px; display: block; }
+        .stat-number { font-weight: 800; font-size: 1.1rem; display: block; color: var(--primary); }
+
+        /* Titles */
+        .section-title {
+            font-weight: 700;
+            margin-bottom: 25px;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 0;
+            width: 40px;
+            height: 4px;
+            background: var(--primary);
+            border-radius: 2px;
+        }
+
+        /* Footer */
+        .footer {
+            background: #0f172a;
+            color: #94a3b8;
+            padding: 50px 0 30px;
+            border-top-left-radius: 30px;
+            border-top-right-radius: 30px;
+            margin-top: 60px;
+        }
+
+        /* Desktop Adjustments */
+        @media (min-width: 992px) {
+            .about-hero { padding: 100px 0 60px; }
+            .mission-card { padding: 50px; margin-bottom: 80px; }
+            .stat-box { padding: 30px; }
+            .stat-number { font-size: 1.4rem; }
+        }
+    </style>
+</head>
+<body>
+
+<nav class="navbar navbar-expand-md sticky-top">
+    <div class="container">
+        <a class="navbar-brand fs-4" href="/">🚀 Local Rojgar</a>
+        
+        <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <div class="navbar-nav ms-auto gap-md-4 pt-3 pt-md-0">
+                <a href="/" class="nav-link fw-semibold text-dark">Home</a>
+                <a href="/about" class="nav-link fw-semibold text-primary">About</a>
+                <a href="/help" class="nav-link fw-semibold text-dark">Help</a>
+            </div>
+        </div>
+    </div>
+</nav>
+
+<header class="about-hero">
+    <div class="container px-4">
+        <span class="badge bg-primary-subtle text-primary px-3 py-2 rounded-pill fw-bold mb-3 small">OUR STORY</span>
+        <h1>Connecting Talent with <br><span class="highlight">Opportunity.</span></h1>
+        <p class="lead text-muted mx-auto fs-6 fs-md-5" style="max-width: 700px;">
+            Local Rojgar is a platform built to bridge the gap between skilled local workers and people who need reliable services right at their doorstep.
+        </p>
+    </div>
+</header>
+
+<main class="container px-4">
+    <section class="mission-card">
+        <div class="row align-items-center">
+            <div class="col-lg-6 mb-5 mb-lg-0">
+                <h2 class="section-title">Our Mission</h2>
+                <p class="fs-6 fs-md-5">
+                    Humara maqsad hai local community ko empower karna. Aksar skilled workers ko kaam nahi mil pata, aur logon ko bharosemand help nahi milti. 
+                </p>
+                <p class="text-muted small mb-0">
+                    Local Rojgar location-based technology ka use karke instant connectivity provide karta hai, taaki har hunar ko sahi kadar aur sahi rojgar mil sake.
+                </p>
+            </div>
+            <div class="col-lg-6">
+                <div class="row g-3">
+                    <div class="col-6">
+                        <div class="stat-box">
+                            <span class="stat-icon">📍</span>
+                            <span class="stat-number">Real-time</span>
+                            <small class="text-muted extra-small">Live Tracking</small>
+                        </div>
+                    </div>
+                    <div class="col-6">
+                        <div class="stat-box">
+                            <span class="stat-icon">🤝</span>
+                            <span class="stat-number">Direct</span>
+                            <small class="text-muted extra-small">No Middleman</small>
+                        </div>
+                    </div>
+                    <div class="col-6">
+                        <div class="stat-box">
+                            <span class="stat-icon">⚡</span>
+                            <span class="stat-number">Fast</span>
+                            <small class="text-muted extra-small">Instant Booking</small>
+                        </div>
+                    </div>
+                    <div class="col-6">
+                        <div class="stat-box">
+                            <span class="stat-icon">🛡️</span>
+                            <span class="stat-number">Trusted</span>
+                            <small class="text-muted extra-small">Verified Pros</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="mb-5 py-3 text-center">
+        <h2 class="section-title mb-4">Why Choose Us?</h2>
+        <div class="row g-4 mt-2">
+            <div class="col-md-4">
+                <div class="p-3 border-bottom border-md-0">
+                    <h6 class="fw-bold">For Workers</h6>
+                    <p class="text-muted small">Apni skills register karein aur apne area ke clients se direct judein. Apna rate khud decide karein.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="p-3 border-bottom border-md-0">
+                    <h6 class="fw-bold">For Customers</h6>
+                    <p class="text-muted small">Maps par apne kareeb ke verified workers dhoondein aur unhe call ya map par track karein.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="p-3">
+                    <h6 class="fw-bold">Free to Use</h6>
+                    <p class="text-muted small">Humara platform simple aur transparent hai, bina kisi hidden charges ke community ko connect karta hai.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer class="footer">
+    <div class="container text-center px-4">
+        <h5 class="text-white fw-bold mb-3">Local Rojgar</h5>
+        <p class="small opacity-75">Transforming local services through technology.</p>
+        <hr class="my-4 my-md-5 opacity-25">
+        <div class="small" style="font-size: 0.75rem;">© 2026 Local Rojgar Project. Built with ❤️ for the Community.</div>
+    </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>
