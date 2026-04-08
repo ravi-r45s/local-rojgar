@@ -3,21 +3,7 @@ const router = express.Router();
 const Worker = require("../models/workerModel");
 const { isLoggedIn, isWorker } = require("../middleware/auth");
 // const Worker = require("../models/workerModel");
-const multer = require("multer");
-const path = require("path");
-
-// storage config
-const storage = multer.diskStorage({
-    destination: (req, file, cb) => {
-        cb(null, "public/uploads");   // folder create karna
-    },
-    filename: (req, file, cb) => {
-        const uniqueName = Date.now() + path.extname(file.originalname);
-        cb(null, uniqueName);
-    }
-});
-
-const upload = multer({ storage });
+const upload = require("../multer");
 
 // nearby workers
 router.get("/", async (req, res) => {
@@ -124,7 +110,7 @@ router.post("/add", upload.single("image"), async (req, res) => {
             skill,
             phone,
             userId: req.session.userId,
-            image: req.file.filename,   // 🔥 important
+            image: req.file.path,
             location: {
                 type: "Point",
                 coordinates: [parseFloat(lng), parseFloat(lat)]

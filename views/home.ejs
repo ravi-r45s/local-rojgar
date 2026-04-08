@@ -749,11 +749,11 @@ body {
                         }
 
                         data.forEach(w => {
-                            const img = `/uploads/${w.image}`;
+                            // const img = `${w.image}`;
                             html += `
                     <div class="worker-card shadow-sm">
                         <div class="worker-info-flex">
-                            <img src="${img}" class="worker-img">
+                            <img src="${w.image}" class="worker-img">
                             <div>
                                 <h6 class="mb-1 fw-bold">${w.name}</h6>
                                 <span class="skill-badge">${w.skill}</span>
